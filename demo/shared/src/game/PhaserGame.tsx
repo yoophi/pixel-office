@@ -1,15 +1,15 @@
+import { GameCanvasToolbar } from '@pixel-office/engine/react';
 import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react';
 import * as Phaser from 'phaser';
 
-import { gameBus } from '../bridge/index.js';
+import { gameBus } from '@pixel-office/engine/events';
 import {
   resolvePixelScale,
-  VIEW_ZOOM_OPTIONS,
   VIEW_ZOOM_REGISTRY_KEY,
   type PixelSize,
   type ViewZoom,
 } from '@pixel-office/core';
-import { useViewSettingsStore } from '../shared/index.js';
+import { useViewSettingsStore } from '@pixel-office/engine/view-settings';
 import { BootScene, SAMPLE_MAP_HEIGHT_PX, SAMPLE_MAP_WIDTH_PX } from './scenes/BootScene.js';
 import { OfficeScene } from './scenes/OfficeScene.js';
 
@@ -91,39 +91,6 @@ export function PhaserGame({ debug = false, autoAssignSeats = true }: { debug?: 
       <GameCanvasToolbar zoom={zoom} canvasSize={canvasSize} setZoom={setZoom} />
     </>
   );
-}
-
-interface GameCanvasToolbarProps {
-  zoom: ViewZoom;
-  canvasSize: { width: number; height: number };
-  setZoom(zoom: ViewZoom): void;
-}
-
-export function GameCanvasToolbar({ zoom, canvasSize, setZoom }: GameCanvasToolbarProps) {
-  return (
-    <div className="game-canvas-toolbar" aria-label="게임 캔버스 줌">
-      <p>Pixel Zoom</p>
-      <div className="game-canvas-toolbar__group" aria-label="줌 배율">
-        {VIEW_ZOOM_OPTIONS.map((option) => (
-          <button
-            aria-pressed={zoom === option}
-            key={String(option)}
-            onClick={() => setZoom(option)}
-            type="button"
-          >
-            {formatZoomLabel(option)}
-          </button>
-        ))}
-      </div>
-      <p className="game-canvas-toolbar__readout">
-        {canvasSize.width} × {canvasSize.height} px
-      </p>
-    </div>
-  );
-}
-
-function formatZoomLabel(zoom: ViewZoom) {
-  return zoom === 'fit' ? 'Fit' : `1:${zoom}`;
 }
 
 function getInitialViewportSize(): PixelSize {

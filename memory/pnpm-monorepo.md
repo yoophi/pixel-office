@@ -55,8 +55,8 @@ flowchart TD
 
 - 의존성은 `workspace:*`, import는 `package.json`의 명시적 `exports`를 사용한다. 앱 소스 상대 경로나 TS alias로 패키지 경계를 우회하지 않는다.
 - `@pixel-office/core`는 브라우저·React·Phaser 없이 실행된다. `/pathfinding`, `/agentOccupancy`, `/pixelAgents`에서 이동·점유·자동 레이아웃 기능을 제공한다.
-- `apps/web/src/office/AgentOffice`는 창 크기에 맞춰 서비스 오피스를 자동 생성한다. Fit은 기본 2배, 한 변이 384px 미만이면 1배이며 타일 수에 따라 회의실·휴게 공간·책상 수가 달라진다. `/furnished-scene`의 고정 배치는 독립 픽셀 오피스 데모에서 유지한다.
-- `@pixel-office/engine/react`의 `PhaserGame`은 최소 테스트 맵과 줌 도구를 마운트한다. `debug`와 `autoAssignSeats`로 계측·자동 좌석 배정을 명시한다. 데모 ID 문자열로 동작을 분기하지 않는다.
+- `apps/web/src/office/AgentOffice`는 창 크기에 맞춰 서비스 오피스를 자동 생성한다. Fit은 기본 2배, 한 변이 384px 미만이면 1배이며 타일 수에 따라 회의실·휴게 공간·책상 수가 달라진다. 고정 배치는 `demo/shared/src/game/scenes/PixelAgentsOfficeScene.ts`에서 독립 픽셀 오피스 데모가 소유한다.
+- `@pixel-office/engine/react`는 공통 `GameCanvasToolbar`를 제공한다. 샘플 맵을 띄우는 `PhaserGame`, `BootScene`, 데모용 `OfficeScene`은 `demo/shared/src/game`에서 소유한다. 공용 `/movement`는 `game/systems/officeMovement.ts`의 이동·충돌 controller를 제공하며 씬이나 샘플 맵을 로드하지 않는다.
 - `/character`, `/speech`, `/movement`, `/pathfinding`, `/events`, `/pixel-assets` 등으로 개별 기능을 소비한다. 기본 `gameBus`를 사용하는 캔버스는 앱 문서당 하나를 전제로 한다.
 - 공통 CSS는 `/fonts.css`, `/styles.css`를 사용한다. 데모 스타일과 시나리오는 `demo/shared`에 둔다. 서비스 오피스 씬과 연결 전 미리보기 정책은 `apps/web/src/office`에서 소유한다. 공용 엔진에는 제품 샘플 생성 정책을 넣지 않는다.
 - 공유 패키지는 TypeScript 소스를 export하며 Vite가 소비 앱에서 번들링한다. 패키지 `build`는 타입 검사다. 별도 Node 배포용 JS 라이브러리 산출물은 만들지 않는다.

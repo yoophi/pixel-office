@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef } from 'react';
 
 import { gameBus } from '@pixel-office/engine/events';
 import type { Agent, AgentId, GridPoint } from '@pixel-office/core';
-import { PhaserGame } from '@pixel-office/engine/react';
+import { PhaserGame } from '../game/PhaserGame.js';
 import { DemoNavigation } from './DemoNavigation.js';
 import { TilesetSwitcher } from './TilesetSwitcher/TilesetSwitcher.js';
 

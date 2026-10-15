@@ -10,11 +10,9 @@
     "./view-store": "./src/shared/viewSettingsStore.ts",
     "./view-settings": "./src/shared/index.ts",
     "./rendering": "./src/game/index.ts",
-    "./react": "./src/game/PhaserGame.tsx",
+    "./react": "./src/game/GameCanvasToolbar.tsx",
     "./game/tiled/loader": "./src/game/tiled/loader.ts",
     "./tilesets": "./src/game/tiled/tilesetVariants.ts",
-    "./office-scene": "./src/game/scenes/OfficeScene.ts",
-    "./game/scenes/BootScene": "./src/game/scenes/BootScene.ts",
     "./pixel-assets": "./src/game/pixelAgents/assets.ts",
     "./game/systems/SocialSystem": "./src/game/systems/SocialSystem.ts",
     "./game/systems/SeatAssignmentSystem": "./src/game/systems/SeatAssignmentSystem.ts",
@@ -25,8 +23,7 @@
     "./character": "./src/game/entities/Character.ts",
     "./styles.css": "./src/styles.css",
     "./fonts.css": "./src/fonts.css",
-    "./movement": "./src/game/scenes/OfficeScene.ts",
-    "./furnished-scene": "./src/game/scenes/PixelAgentsOfficeScene.ts"
+    "./movement": "./src/game/systems/officeMovement.ts"
   },
   "scripts": {
     "build": "tsc --noEmit",

@@ -48,7 +48,7 @@
 
 - #34: `c6580f0`, 메타데이터를 core로 이동. 전체 타입·관련 lint·회귀 20개 통과.
 - #37: `a474e01`, 제품 씬과 미리보기 정책을 apps/web으로 이동. 서비스 빌드·lint·회귀 20개, Chrome 미리보기→실제 연결·리사이즈·108명 복구 통과.
-- #33: `5cc6399`, VS Code 수신 어댑터와 환경 감지 구현. host 검사 5개·lint·빌드 통과. 실제 소스 수집과 VS Code 실기동은 아직 남아 있다.
+- #33: `5cc6399`, VS Code 수신 어댑터와 환경 감지 구현. host 검사 5개·lint·빌드 통과. 이후 실제 소스 수집은 아래 `5359cbb`에서 완료했으며 VS Code 확장 호스트 실기동은 별도 검증 범위다.
 - #36: architecture.md에 core의 순수 계산과 engine의 React 상태 저장소를 구분했다. 추가 런타임 구현은 필요 없다.
 - 초기 항목의 파일 존재만으로 시각적 완료를 승인하지 않는다. 현재 전체 workspace 빌드·타입 검사 통과는 구조 근거이며, 과거 기능의 추가 종료 검증과 td 리뷰는 별도로 진행한다.
 
@@ -68,3 +68,7 @@
 이번에 구현한 #34·#37·#38·#39와 문서 정합성 #36의 td 인계·리뷰·종료는 아직 수행하지 않았다. #37의 #33 의존은 제품 코드 소유권 이동에는 불필요하므로 제거한다. #39는 VS Code API 이관이 `5cc6399`로 끝났으므로 수집기 구현 전체를 기다리지 않도록 선행 관계를 갱신할 수 있다. #33은 수신 어댑터 구현과 실제 수집 미완료를 구분해 진행 로그를 남긴다.
 
 최종 로컬 검증: 전체 workspace 빌드 성공, core 4 + engine 10 + web 5 + demo 3 = 22개 검사 통과. 저장소는 작업별 커밋 완료이며 푸시·PR은 수행하지 않았다.
+
+## 최종 경계 감사 보완
+
+제품 씬 이동 후 공용 엔진을 다시 점검해 고정 데모 씬과 샘플 맵 부트스트랩이 남은 것을 확인했다. #37을 재개하여 PixelAgentsOfficeScene, 샘플 BootScene·OfficeScene·PhaserGame을 demo/shared로 옮겼다. OfficeScene의 재사용 이동·충돌 controller는 office-engine/src/game/systems/officeMovement.ts로 분리하고 GameCanvasToolbar는 공용으로 유지했다. 타입·전체 빌드·lint·회귀 26개, Chrome 고정 오피스/충돌 데모 및 서비스 초기 이벤트 검사가 통과했다. 엔진 소스에는 sample/demo 구성·spawnWalkers가 남아 있지 않다.

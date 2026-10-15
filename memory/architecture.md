@@ -6,7 +6,7 @@
 
 ## 현재 제품·데모·공용 코드 경계
 
-제품 오피스의 React 화면, 자동 생성 씬 조립, 연결 전 미리보기 정책은 `apps/web/src/office`에 둔다. 실제 소스 연결은 `apps/web/src/host`, 앱 초기화는 `apps/web/src/app`이 소유한다. `demo/*`의 시나리오를 제품 앱으로 가져오지 않는다.
+제품 오피스의 React 화면, 자동 생성 씬 조립, 연결 전 미리보기 정책은 `apps/web/src/office`에 둔다. Claude hook의 로컬 수집·SSE 제공은 `apps/collector`, 웹 소스 수신은 `apps/web/src/host`, 앱 초기화는 `apps/web/src/app`이 소유한다. `demo/*`의 시나리오를 제품 앱으로 가져오지 않는다.
 
 공유되는 순수 상태·경로·점유·레이아웃 계산과 타일셋 메타데이터는 `office-core`에, Phaser 캐릭터·말풍선·이동 controller와 캔버스 도구는 `office-engine`에 둔다. `office-engine/src/shared/viewSettingsStore.ts`는 React/Zustand 줌 상태 저장소이며 순수 domain 유틸이 아니다. 아래 초기 설계의 `shared` 순수 유틸 규칙은 이 물리 디렉터리에 적용하지 않는다. 순수 계산은 core로 분리하며, 빈 shared 계층을 추가하지 않는다. (#36)
 
