@@ -1,7 +1,8 @@
-import { useEffect, useState, useSyncExternalStore } from 'react';
-import { AgentOffice } from '../office/AgentOffice.js';
+import { lazy, Suspense, useEffect, useState, useSyncExternalStore } from 'react';
 import type { AgentEventInbox } from '../host/agentEvents.js';
 import './app.css';
+
+const AgentOffice = lazy(() => import('../office/AgentOffice.js').then(module => ({ default: module.AgentOffice })));
 
 const statusLabels = { idle: '대기', walking: '이동', typing: '작업 중', sitting: '착석', thinking: '생각 중', offline: '오프라인' };
 
@@ -11,7 +12,7 @@ export function App({ inbox }: { inbox: AgentEventInbox }) {
   useEffect(() => { if (agents.length && !hasConnected) setHasConnected(true); }, [agents.length, hasConnected]);
   return (
     <main className="app-shell" aria-label="에이전트 오피스">
-      <AgentOffice />
+      <Suspense fallback={<p role="status">오피스를 불러오는 중입니다.</p>}><AgentOffice /></Suspense>
       <aside className="agent-status-panel" aria-label="에이전트 상태">
         <h1>에이전트 오피스</h1>
         <p aria-live="polite">{agents.length ? `연결된 에이전트 ${agents.length}명` : hasConnected ? '연결된 에이전트가 없습니다.' : '실제 에이전트 연결 대기 · 샘플 캐릭터 미리보기'}</p>

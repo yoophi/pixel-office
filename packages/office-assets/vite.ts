@@ -36,5 +36,14 @@ export function officeViteConfig(options: { base?: string; port?: number } = {})
     publicDir: fileURLToPath(new URL('./public', import.meta.url)),
     plugins: [react(), pixelAgentsFurniturePlugin()],
     server: { port: options.port ?? 5199, strictPort: true },
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (id.includes('/node_modules/') && id.includes('/phaser/')) return 'phaser';
+          },
+        },
+      },
+    },
   })
 }

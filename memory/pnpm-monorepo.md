@@ -106,3 +106,9 @@ window.postMessage({
 `apps/web/src/host/index.ts`는 `acquireVsCodeApi` 유무로 브라우저/VS Code 연결을 선택한다. VS Code에서는 확장이 `webview.postMessage({ channel: 'pixel-office', event })`로 기존 `AgentEvent`를 전달하고, 게임 준비 후 웹뷰가 같은 채널의 `ready`를 API의 `postMessage`로 회신한다. 준비 전 큐와 payload 검증은 동일한 inbox를 사용한다. API 객체는 창당 한 번만 획득하고 HMR에서도 보존하며 전역으로 노출하지 않는다.
 
 [VS Code 공식 Webview API](https://code.visualstudio.com/api/extension-guides/webview)의 메시지 전달 계약을 따른다. 단위 검사는 확장 메시지 형태·준비 순서·잘못된 입력·해제/재연결·API 획득 횟수를 검증한다. 이는 웹뷰 수신 어댑터이며 실제 확장의 에이전트 수집 구현이나 VS Code 실기동 검증을 대신하지 않는다. #33의 실제 세션 수집은 아직 남아 있다.
+
+## 서비스 번들 로딩
+
+서비스 화면은 React.lazy/Suspense로 `apps/web/src/office/AgentOffice`를 로드하며, 공통 Vite 설정은 Phaser를 별도 vendor 청크로 분리한다. 2026-10-15 빌드 기준 초기 JS 199.40KB(gzip 63.17KB), 오피스 34.99KB(gzip 13.27KB), Phaser 1387.51KB(gzip 371.58KB)이다. 전체 다운로드 용량을 줄인 것으로 해석하지 않는다. Phaser의 500KB 경고는 유지된다.
+
+배포 브라우저 검증에서 Phaser 요청을 보류한 상태로 상태 패널·로딩 안내를 확인하고, 준비 전 이벤트를 보낸 뒤 다운로드 재개·캔버스 생성·리사이즈를 확인했다.
