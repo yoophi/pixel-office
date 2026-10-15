@@ -110,6 +110,6 @@ window.postMessage({
 
 ## 서비스 번들 로딩
 
-서비스 화면은 React.lazy/Suspense로 `apps/web/src/office/AgentOffice`를 로드하며, 공통 Vite 설정은 Phaser를 별도 vendor 청크로 분리한다. 2026-10-15 빌드 기준 초기 JS 199.40KB(gzip 63.17KB), 오피스 34.99KB(gzip 13.27KB), Phaser 1387.51KB(gzip 371.58KB)이다. 전체 다운로드 용량을 줄인 것으로 해석하지 않는다. Phaser의 500KB 경고는 유지된다.
+서비스 화면은 React.lazy/Suspense로 `apps/web/src/office/AgentOffice`를 로드하며, 공통 Vite 설정은 Phaser를 별도 vendor 청크로 분리한다. 2026-10-15 빌드 기준 초기 JS 201.06KB(gzip 63.79KB), 오피스 34.78KB(gzip 13.19KB), Phaser 1387.51KB(gzip 371.58KB)이다. 전체 다운로드 용량을 줄인 것으로 해석하지 않는다. Phaser의 500KB 경고는 유지된다.
 
 배포 브라우저 검증에서 Phaser 요청을 보류한 상태로 상태 패널·로딩 안내를 확인하고, 준비 전 이벤트를 보낸 뒤 다운로드 재개·캔버스 생성·리사이즈를 확인했다.

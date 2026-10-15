@@ -74,3 +74,7 @@
 ## 생성 중 초기 호스트 이벤트 (2026-10-15)
 
 Phaser 4.2.1은 Scene.create()가 반환된 뒤 RUNNING 상태로 전환하고 CREATE 이벤트를 방출한다. create() 안에서 game:ready를 보내면 inbox에 대기하던 실제 세션이 즉시 전달되어 sys.isActive() 검사를 통과하지 못한다. 목록에는 에이전트가 있지만 캐릭터는 0명이 되는 재현 사례를 실제 Claude 수집기 초기 스냅샷으로 확인했다. 제품 GeneratedOfficeScene은 Phaser CREATE 이벤트 이후 game:ready를 보낸다. apps/web/tests/browser/early-events.mjs가 이 순서를 실제 브라우저에서 검사한다.
+
+## Workspace export 이동 후 개발 서버 캐시
+
+공용 패키지 export의 대상 파일을 옮길 때 실행 중인 Vite가 이전 파일 경로를 계속 참조할 수 있다. 2026-10-15 PhaserGame/Toolbar 분리 후 삭제된 game/PhaserGame.tsx 요청이 404가 되어 서비스의 동적 import가 실패했다. 브라우저 새로고침만으로는 남아 있던 서버 transform 캐시가 지워지지 않아 개발 서버를 재시작했고 같은 초기 이벤트 회귀 검사가 통과했다. 배포 빌드는 새 exports를 사용해 정상 빌드됐다.
