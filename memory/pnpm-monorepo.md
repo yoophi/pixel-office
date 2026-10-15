@@ -4,6 +4,7 @@
 
 | 위치 | 패키지 | 책임 |
 |---|---|---|
+| `apps/collector` | `@pixel-office/collector` | Claude hook 수신·상태 정규화·로컬 SSE 제공 |
 | `apps/asset-gallery` | `@pixel-office/asset-gallery` | 공용 에셋 파일 카테고리·검색·갤러리·상세 미리보기 |
 | `apps/web` | `@pixel-office/web` | 에이전트 이벤트 수신, 상태 목록, 오피스 화면 |
 | `packages/office-core` | `@pixel-office/core` | 순수 타입·점유 검사·A*·가구 카탈로그·레이아웃 생성 |
@@ -82,7 +83,7 @@ window.postMessage({
 - `game:ready` 전 수신 이벤트는 최대 1024개까지 순서대로 대기한다. 초과·잘못된 형식·외부 origin 메시지는 무시한다.
 - 준비 후 부모 창에 `{ channel: 'pixel-office', type: 'ready' }`를 보낸다. 재접속 시 호스트는 현재 스냅샷을 upsert로 다시 전송한다.
 - HMR 해제 시 메시지·버스 구독과 캔버스를 정리한다.
-- 이는 브라우저 호스트 계약이다. Claude Code/Codex 프로세스나 VS Code extension의 실제 상태 수집 구현은 기존 #33의 후속 범위다.
+- 브라우저 메시지 외에 #33에서 Claude Code hook 기반 로컬 수집기를 추가했다. 실행 방법은 [local-agent-collector.md](local-agent-collector.md)를 따른다. Codex 수집기와 VS Code 확장 자체 구현은 포함하지 않는다.
 
 ## 검증 위치
 
@@ -105,7 +106,7 @@ window.postMessage({
 
 `apps/web/src/host/index.ts`는 `acquireVsCodeApi` 유무로 브라우저/VS Code 연결을 선택한다. VS Code에서는 확장이 `webview.postMessage({ channel: 'pixel-office', event })`로 기존 `AgentEvent`를 전달하고, 게임 준비 후 웹뷰가 같은 채널의 `ready`를 API의 `postMessage`로 회신한다. 준비 전 큐와 payload 검증은 동일한 inbox를 사용한다. API 객체는 창당 한 번만 획득하고 HMR에서도 보존하며 전역으로 노출하지 않는다.
 
-[VS Code 공식 Webview API](https://code.visualstudio.com/api/extension-guides/webview)의 메시지 전달 계약을 따른다. 단위 검사는 확장 메시지 형태·준비 순서·잘못된 입력·해제/재연결·API 획득 횟수를 검증한다. 이는 웹뷰 수신 어댑터이며 실제 확장의 에이전트 수집 구현이나 VS Code 실기동 검증을 대신하지 않는다. #33의 실제 세션 수집은 아직 남아 있다.
+[VS Code 공식 Webview API](https://code.visualstudio.com/api/extension-guides/webview)의 메시지 전달 계약을 따른다. 단위 검사는 확장 메시지 형태·준비 순서·잘못된 입력·해제/재연결·API 획득 횟수를 검증한다. 이는 웹뷰 수신 어댑터이며 실제 확장의 에이전트 수집 구현이나 VS Code 실기동 검증을 대신하지 않는다. #33의 실제 세션 연결은 별도 Claude hook 수집기로 구현·검증했다.
 
 ## 서비스 번들 로딩
 
