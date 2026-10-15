@@ -1,17 +1,9 @@
 import type { TilesetVariant } from '@pixel-office/core';
+import { TILESET_VARIANT_PRESETS } from '@pixel-office/core/office';
 
-export const DEFAULT_TILESET_VARIANTS = [
-  {
-    id: 'office-warm',
-    name: 'Warm Office',
-    imageUrl: `${import.meta.env.BASE_URL}assets/generated/pixel-office-warm.png`,
-  },
-  {
-    id: 'office-dark',
-    name: 'Dark Office',
-    imageUrl: `${import.meta.env.BASE_URL}assets/generated/pixel-office-dark.png`,
-  },
-] as const satisfies readonly TilesetVariant[];
+export const DEFAULT_TILESET_VARIANTS: readonly TilesetVariant[] = TILESET_VARIANT_PRESETS.map(
+  ({ id, name, imagePath }) => ({ id, name, imageUrl: `${import.meta.env.BASE_URL}${imagePath}` }),
+);
 
 export function getTilesetImageKey(variantId: string) {
   return `tileset:${variantId}`;

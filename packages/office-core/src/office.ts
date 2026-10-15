@@ -28,3 +28,8 @@ export interface Office {
   tilesetVariants: TilesetVariant[];
   activeTilesetVariantId: string;
 }
+
+export const TILESET_VARIANT_PRESETS = [
+  { id: 'office-warm', name: 'Warm Office', imagePath: 'assets/generated/pixel-office-warm.png' },
+  { id: 'office-dark', name: 'Dark Office', imagePath: 'assets/generated/pixel-office-dark.png' },
+] as const;

@@ -1,14 +1,14 @@
 import { useState } from 'react';
 
 import { gameBus } from '@pixel-office/engine/events';
-import { DEFAULT_TILESET_VARIANTS } from '@pixel-office/engine/tilesets';
+import { TILESET_VARIANT_PRESETS } from '@pixel-office/core/office';
 
 export function TilesetSwitcher() {
-  const [activeVariantId, setActiveVariantId] = useState<string>(DEFAULT_TILESET_VARIANTS[0].id);
+  const [activeVariantId, setActiveVariantId] = useState<string>(TILESET_VARIANT_PRESETS[0].id);
 
   return (
     <div className="tileset-switcher" aria-label="Tileset variant">
-      {DEFAULT_TILESET_VARIANTS.map((variant) => (
+      {TILESET_VARIANT_PRESETS.map((variant) => (
         <button
           key={variant.id}
           type="button"
