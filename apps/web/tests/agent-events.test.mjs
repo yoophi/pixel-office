@@ -67,3 +67,52 @@ test('browser host rejects foreign messages and releases subscriptions', () => {
   assert.equal(unsubscribed, true);
   assert.equal(host.inbox.getSnapshot().length, 0);
 });
+
+test('VS Code host uses the extension channel and disposes before reconnecting', () => {
+  const handlers = new Map();
+  const delivered = [];
+  const outbound = [];
+  let ready;
+  const bus = { emit: (_, event) => delivered.push(event), on: (_, callback) => { ready = callback; return () => { ready = undefined; }; } };
+  const { connectVsCodeHost } = load('../src/host/vscode/webviewBridge.ts', {
+    '@pixel-office/engine/events': { gameBus: bus }, '../agentEvents.js': { AgentEventInbox },
+  });
+  const target = { addEventListener: (key, fn) => handlers.set(key, fn), removeEventListener: key => handlers.delete(key) };
+  const api = { postMessage: message => outbound.push(message) };
+  const host = connectVsCodeHost(target, api);
+  handlers.get('message')({ source: null, origin: '', data: { channel: 'other', event: { type: 'agent:upsert', agent } } });
+  handlers.get('message')({ data: { channel: 'pixel-office', event: { type: 'agent:upsert', agent: { ...agent, status: 'invalid' } } } });
+  assert.equal(host.inbox.getSnapshot().length, 0);
+  handlers.get('message')({ source: null, origin: '', data: { channel: 'pixel-office', event: { type: 'agent:upsert', agent } } });
+  assert.equal(delivered.length, 0);
+  ready();
+  assert.equal(delivered[0].agent.id, agent.id);
+  assert.equal(outbound[0].type, 'ready');
+  assert.equal(outbound[0].channel, 'pixel-office');
+  host.dispose();
+  assert.equal(handlers.size, 0);
+  assert.equal(ready, undefined);
+  assert.equal(host.inbox.getSnapshot().length, 0);
+  const next = connectVsCodeHost(target, api);
+  ready();
+  assert.equal(delivered.length, 1);
+  next.dispose();
+});
+
+test('host selection only acquires the VS Code API once per webview', () => {
+  const exports = {};
+  const source = readFileSync(new URL('../src/host/vscode/api.ts', import.meta.url), 'utf8').replaceAll('import.meta.hot', 'undefined');
+  vm.runInNewContext(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText, { exports });
+  let acquisitions = 0;
+  const api = { postMessage() {} };
+  const target = { acquireVsCodeApi: () => { acquisitions++; return api; } };
+  const { connectAgentHost } = load('../src/host/index.ts', {
+    './vscode/api.js': exports,
+    './vscode/webviewBridge.js': { connectVsCodeHost: (_, value) => ({ kind: 'vscode', api: value }) },
+    './browser.js': { connectAgentHost: () => ({ kind: 'browser' }) },
+  });
+  assert.equal(connectAgentHost({}).kind, 'browser');
+  assert.equal(connectAgentHost(target).api, api);
+  assert.equal(connectAgentHost(target).kind, 'vscode');
+  assert.equal(acquisitions, 1);
+});

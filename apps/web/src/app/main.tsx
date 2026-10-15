@@ -1,7 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import '@pixel-office/engine/fonts.css';
 import '@pixel-office/engine/styles.css';
-import { connectAgentHost } from '../host/browser.js';
+import { connectAgentHost } from '../host/index.js';
 import { App } from './App.js';
 
 const host = connectAgentHost();

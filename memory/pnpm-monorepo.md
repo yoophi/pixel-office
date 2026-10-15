@@ -100,3 +100,9 @@ window.postMessage({
 ## 서비스 오피스 자동 생성
 
 `GeneratedOfficeScene`은 기존 `generateOfficeLayout(cols, rows, seed, catalog)`를 사용한다. seed 0을 유지하므로 같은 창 크기·배율에서는 같은 배치를 얻는다. 리사이즈를 120ms 모아 처리하며, 타일 수가 달라질 때만 가구와 바닥을 다시 만든다. 에이전트 객체·호스트 상태는 유지하고 이전 이동 예약·tween·경로를 취소한 뒤 새 좌석/빈 타일로 재배치한다. 공간보다 인원이 많으면 빈 타일이 없는 캐릭터는 숨김 상태로 유지되며 창 확장 시 재배치한다. 자동 다층 확장은 아직 구현하지 않았다. 최소 논리 크기는 12×12타일이며 Fit 1배의 최소 화면은 192×192px다. 수동 정수 줌에서는 작은 창에 스크롤이 생길 수 있다.
+
+## VS Code 호스트 어댑터
+
+`apps/web/src/host/index.ts`는 `acquireVsCodeApi` 유무로 브라우저/VS Code 연결을 선택한다. VS Code에서는 확장이 `webview.postMessage({ channel: 'pixel-office', event })`로 기존 `AgentEvent`를 전달하고, 게임 준비 후 웹뷰가 같은 채널의 `ready`를 API의 `postMessage`로 회신한다. 준비 전 큐와 payload 검증은 동일한 inbox를 사용한다. API 객체는 창당 한 번만 획득하고 HMR에서도 보존하며 전역으로 노출하지 않는다.
+
+[VS Code 공식 Webview API](https://code.visualstudio.com/api/extension-guides/webview)의 메시지 전달 계약을 따른다. 단위 검사는 확장 메시지 형태·준비 순서·잘못된 입력·해제/재연결·API 획득 횟수를 검증한다. 이는 웹뷰 수신 어댑터이며 실제 확장의 에이전트 수집 구현이나 VS Code 실기동 검증을 대신하지 않는다. #33의 실제 세션 수집은 아직 남아 있다.
