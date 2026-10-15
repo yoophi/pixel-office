@@ -54,6 +54,8 @@ v2의 새 디렉토리 구조는 [`memory/architecture.md`](memory/architecture.
 
 미래의 에이전트가 알아야 할 프로젝트 수준의 사실(아키텍처 결정, 마이그레이션 상태, 외부 제약 등)을 새로 알게 되면 `memory/<topic>.md`를 추가하고 여기에 링크합니다.
 
+- [`memory/plans/pixtuoid-feature-port.md`](memory/plans/pixtuoid-feature-port.md) — Pixtuoid 전체 기능 이식 계획, 웹 구현 제약, 호스트 구성과 단계별 수용 기준.
+
 ## 작업 규칙
 
 - **문서는 한글, 파일명·디렉토리명은 영문**: 모든 문서(`.md`, 주석이 아닌 설명 텍스트, `memory/*.md`, PR·커밋 본문 설명 등)는 **한글로 작성**합니다. 반면 **파일명·디렉토리명·식별자·코드·커밋 메시지 제목**은 **영문**으로 유지합니다. (예: `memory/engine-research.md` ✅ / `memory/엔진-조사.md` ❌)
