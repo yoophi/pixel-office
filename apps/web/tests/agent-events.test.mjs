@@ -8,7 +8,7 @@ function load(path, imports = {}) {
   const exports = {};
   const source = readFileSync(new URL(path, import.meta.url), 'utf8');
   vm.runInNewContext(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText,
-    { exports, require: (name) => imports[name] ?? {} });
+    { exports, URL, require: (name) => imports[name] ?? {} });
   return exports;
 }
 const { AgentEventInbox, isAgentEvent } = load('../src/host/agentEvents.ts');
@@ -115,4 +115,26 @@ test('host selection only acquires the VS Code API once per webview', () => {
   assert.equal(connectAgentHost(target).api, api);
   assert.equal(connectAgentHost(target).kind, 'vscode');
   assert.equal(acquisitions, 1);
+});
+
+test('local stream reconciles reconnect snapshots and releases all listeners', () => {
+  const inbox = new AgentEventInbox(() => {});
+  const handlers = new Map(); let closed = false;
+  const stream = { addEventListener:(key,fn)=>handlers.set(key,fn), removeEventListener:key=>handlers.delete(key), close:()=>{closed=true;} };
+  const { connectLocalHost } = load('../src/host/local.ts', {
+    './browser.js': { connectAgentHost:()=>({inbox,dispose:()=>inbox.dispose()}) },
+    './agentEvents.js': { isAgentEvent },
+  });
+  const target={location:{href:'http://localhost:5199/',origin:'http://localhost:5199'}};
+  const host=connectLocalHost(target,'/api/agents',()=>stream);
+  const send=(type,data)=>handlers.get(type)({data:JSON.stringify(data)});
+  send('snapshot',[agent]);assert.equal(host.inbox.getSnapshot().length,1);
+  assert.equal(host.connection.getSnapshot(),'connected');
+  handlers.get('error')();assert.equal(host.connection.getSnapshot(),'disconnected');
+  send('snapshot',[{bad:true}]);assert.equal(host.inbox.getSnapshot().length,1);
+  send('snapshot',[]);assert.equal(host.inbox.getSnapshot().length,0);
+  send('agent',{type:'agent:upsert',agent});assert.equal(host.inbox.getSnapshot().length,1);
+  send('agent',{type:'agent:remove',agentId:agent.id});assert.equal(host.inbox.getSnapshot().length,0);
+  host.dispose();assert.equal(closed,true);assert.equal(handlers.size,0);
+  assert.throws(()=>connectLocalHost(target,'http://foreign.example/events',()=>stream));
 });

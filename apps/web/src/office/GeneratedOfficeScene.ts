@@ -101,7 +101,8 @@ export class GeneratedOfficeScene extends Phaser.Scene {
     };
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, cleanup);
     this.events.once(Phaser.Scenes.Events.DESTROY, cleanup);
-    gameBus.emit('game:ready', { readyAt: Date.now() });
+    // create() 중에는 Phaser가 아직 CREATING 상태여서 controller가 초기 이벤트를 거절합니다.
+    this.events.once(Phaser.Scenes.Events.CREATE, () => gameBus.emit('game:ready', { readyAt: Date.now() }));
   }
 
   private scheduleLayout() {

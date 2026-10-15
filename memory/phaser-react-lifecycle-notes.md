@@ -70,3 +70,7 @@
 - 콘솔에 Phaser 부트 로그가 여러 번 반복됨:
   - StrictMode, HMR, route remount로 Phaser 인스턴스가 중복 생성되고 있을 수 있습니다.
   - dev server 재시작과 `PhaserGame` 생명주기 방어를 먼저 확인합니다.
+
+## 생성 중 초기 호스트 이벤트 (2026-10-15)
+
+Phaser 4.2.1은 Scene.create()가 반환된 뒤 RUNNING 상태로 전환하고 CREATE 이벤트를 방출한다. create() 안에서 game:ready를 보내면 inbox에 대기하던 실제 세션이 즉시 전달되어 sys.isActive() 검사를 통과하지 못한다. 목록에는 에이전트가 있지만 캐릭터는 0명이 되는 재현 사례를 실제 Claude 수집기 초기 스냅샷으로 확인했다. 제품 GeneratedOfficeScene은 Phaser CREATE 이벤트 이후 game:ready를 보낸다. apps/web/tests/browser/early-events.mjs가 이 순서를 실제 브라우저에서 검사한다.

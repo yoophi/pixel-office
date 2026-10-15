@@ -18,3 +18,7 @@ Node.js 20.19 이상과 pnpm 9.15.5를 사용합니다.
 서비스는 외부 이벤트가 도착하기 전 빈 오피스와 연결 대기 상태를 표시합니다. 실제 에이전트 프로세스의 상태 수집은 호스트 어댑터에서 연결합니다.
 
 맵·폰트·가구 원본은 `packages/office-assets/public`에 있습니다. `pnpm assets:build`로 타일셋을 재생성하며 Tiled 규약은 [memory/tiled-schema.md](memory/tiled-schema.md)를 참고합니다.
+
+## 실제 Claude 세션 연결
+
+`pnpm dev:collector`와 `pnpm dev:connected`를 별도 터미널에서 실행합니다. Claude hook 설정 생성·세션 실행 및 배포 프록시 구성은 [로컬 수집기 가이드](memory/local-agent-collector.md)를 따릅니다. 기존 Claude 설정을 덮어쓰지 않습니다.

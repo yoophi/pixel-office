@@ -99,3 +99,5 @@ v2의 새 디렉토리 구조는 [`memory/architecture.md`](memory/architecture.
 충돌 이동의 최소 회귀 검사는 `pnpm test`로 실행합니다. Phaser tween·타이머를 대체한 controller 검사이므로 실제 렌더링 검증은 포함하지 않습니다. 시각적 검증은 `pnpm dev`로 브라우저에서 실행해 변경 사항을 사용해봅니다. 시각적으로 확인 불가능한 변경이라면 "성공"이라고 주장하지 말고 그 사실을 명시합니다.
 
 - [`memory/td-implementation-audit.md`](memory/td-implementation-audit.md) — 열린 td 작업의 구현 필요 여부·현재 코드 근거·순차 구현 계획.
+
+- [`memory/local-agent-collector.md`](memory/local-agent-collector.md) — Claude hook 수집기 실행·연결 계약·검증과 제한.
