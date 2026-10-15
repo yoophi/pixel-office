@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import * as Phaser from 'phaser';
-import { useViewSettingsStore } from '../shared/index.js';
-import { GameCanvasToolbar } from './PhaserGame.js';
-import { GeneratedOfficeScene, OFFICE_SCALE_KEY } from './scenes/GeneratedOfficeScene.js';
-import { loadFurnitureCatalog } from './pixelAgents/assets.js';
+import { useViewSettingsStore } from '@pixel-office/engine/view-settings';
+import { GameCanvasToolbar } from '@pixel-office/engine/react';
+import { GeneratedOfficeScene, OFFICE_SCALE_KEY } from './GeneratedOfficeScene.js';
+import { loadFurnitureCatalog } from '@pixel-office/engine/pixel-assets';
 
 export function AgentOffice() {
   const host = useRef<HTMLDivElement>(null);

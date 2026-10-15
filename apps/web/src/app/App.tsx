@@ -1,5 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
-import { AgentOffice } from '@pixel-office/engine/agent-office';
+import { AgentOffice } from '../office/AgentOffice.js';
 import type { AgentEventInbox } from '../host/agentEvents.js';
 import './app.css';
 
