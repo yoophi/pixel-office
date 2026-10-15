@@ -16,7 +16,7 @@ function load(url) {
 }
 const { buildFurnitureCatalog } = load(new URL('../src/pixelAgents/manifest.ts', import.meta.url));
 const { generateOfficeLayout, createOfficeLayoutMemo } = load(new URL('../src/pixelAgents/generate.ts', import.meta.url));
-const { isWalkable, getBlockedTiles } = load(new URL('../src/pixelAgents/layout.ts', import.meta.url));
+const { isWalkable, getBlockedTiles, findPath } = load(new URL('../src/pixelAgents/layout.ts', import.meta.url));
 const assets = new URL('../../office-assets/public/assets/pixel-agents/furniture/', import.meta.url);
 const catalog = buildFurnitureCatalog(readdirSync(assets, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => ({ folder: entry.name, manifest: JSON.parse(readFileSync(new URL(`${entry.name}/manifest.json`, assets), 'utf8')) })));
 
@@ -60,6 +60,25 @@ test('workspace packages have no app back references and the service does not im
         }
         if (directory.includes('office-core')) assert.ok(fileName.startsWith('.'), `${file.pathname} imports ${fileName}`);
       }
+    }
+  }
+});
+
+
+test('responsive layouts retain reachable workstations in narrow and wide windows', () => {
+  for (const [cols, rows] of [[12, 12], [12, 26], [21, 18], [40, 25], [50, 31]]) {
+    const office = generateOfficeLayout(cols, rows, 0, catalog);
+    assert.ok(office);
+    assert.equal(office.layout.cols, cols);
+    assert.equal(office.layout.rows, rows);
+    assert.ok(office.workstations.length);
+    const seats = new Set();
+    for (const { seat } of office.workstations) {
+      const key = `${seat.col},${seat.row}`;
+      assert.ok(!seats.has(key));
+      seats.add(key);
+      const blocked = getBlockedTiles(office.layout, catalog, seat.furnitureUid);
+      assert.ok(findPath(office.layout, blocked, office.entry, seat).length > 0);
     }
   }
 });

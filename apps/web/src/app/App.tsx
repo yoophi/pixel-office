@@ -8,7 +8,7 @@ const statusLabels = { idle: '대기', walking: '이동', typing: '작업 중', 
 export function App({ inbox }: { inbox: AgentEventInbox }) {
   const agents = useSyncExternalStore(inbox.subscribe, inbox.getSnapshot);
   const [hasConnected, setHasConnected] = useState(false);
-  useEffect(() => { if (agents.length) setHasConnected(true); }, [agents.length]);
+  useEffect(() => { if (agents.length && !hasConnected) setHasConnected(true); }, [agents.length, hasConnected]);
   return (
     <main className="app-shell" aria-label="에이전트 오피스">
       <AgentOffice />
