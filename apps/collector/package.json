@@ -1,0 +1,12 @@
+{
+  "name": "@pixel-office/collector",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node src/cli.mjs",
+    "hooks": "node src/hooks.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node --check src/server.mjs && node --check src/hook.mjs && node --check src/hooks.mjs && node --check src/cli.mjs"
+  }
+}

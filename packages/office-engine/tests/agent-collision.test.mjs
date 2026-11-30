@@ -18,7 +18,7 @@ const occupancy = loadTypeScript('../../office-core/src/agentOccupancy.ts', () =
 const completed = [];
 const { isOccupiedByOtherAgent } = occupancy;
 const { createOfficeSceneAgentController } = loadTypeScript(
-  '../src/game/scenes/OfficeScene.ts',
+  '../src/game/systems/officeMovement.ts',
   (name) => name.includes('agentOccupancy') ? occupancy : name === 'phaser' ? { Scene: class {} } : name === '@pixel-office/engine/events' || name.includes('bridge')
     ? { gameBus: { emit: (type, data) => completed.push({ type, ...data }) } }
     : name.includes('MatrixEffect') ? { playMatrixDespawnEffect: (_, __, done) => done() } : {},

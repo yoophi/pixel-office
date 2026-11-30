@@ -4,7 +4,7 @@
 
 ## 2026-10-15 구조 변경
 
-Epic #46에서 공용 로직·렌더러를 패키지로 추출하고 9개 데모를 독립 앱으로 옮겼다. 서비스의 `app/`에는 실제 진입점과 화면, `host/`에는 브라우저 이벤트 수신기가 있다. 기존 #33의 외부 에이전트 수집·VS Code 연결은 여전히 별도 범위다. #34–#37의 과거 `src/` 경로·placeholder 전제는 현재 구조와 다르므로 종료 검토 때 [pnpm-monorepo.md](pnpm-monorepo.md)와 대조한다. 아래는 당시 갭 분석 기록이다.
+Epic #46에서 공용 로직·렌더러를 패키지로 추출하고 9개 데모를 독립 앱으로 옮겼다. 서비스의 `app/`에는 실제 진입점과 화면, `host/`에는 브라우저 이벤트 수신기가 있다. 후속 #33에서 VS Code 수신 어댑터와 Claude hook 로컬 수집기·SSE 연결을 구현했다. 실제 Claude CLI 시작·종료에서 웹 캐릭터 생성·제거를 검증했으며 VS Code 확장 호스트 실기동은 단위 검사와 구분한다. 실행 계약은 [local-agent-collector.md](local-agent-collector.md)를 따른다. #34–#37의 과거 `src/` 경로·placeholder 전제는 현재 구조와 다르므로 종료 검토 때 [pnpm-monorepo.md](pnpm-monorepo.md)와 대조한다. 아래는 당시 갭 분석 기록이다.
 
 ## 요약
 

@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 
-import { preloadCharacterAssets } from '../entities/Character.js';
-import { preloadTiledMapAssets } from '../tiled/loader.js';
+import { preloadCharacterAssets } from '@pixel-office/engine/character';
+import { preloadTiledMapAssets } from '@pixel-office/engine/game/tiled/loader';
 
 export const SAMPLE_MAP_KEY = 'sample-office';
 export const SAMPLE_MAP_URL = `${import.meta.env.BASE_URL}maps/sample.tmj`;
