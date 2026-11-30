@@ -1,5 +1,26 @@
 # AGENTS.md — pixel-office 에이전트 지침
 
+<!-- td-agent-instructions:start -->
+<!-- td-agent-instructions:version=3 -->
+
+## Working with td
+
+td keeps task context durable across sessions. In a new context, run `td usage --new-session -q` to see current work.
+
+Use your judgment about how much tracking a task needs. For substantive work: `td start <id>`, record progress with `td log`, hand off with `td handoff <id>`, then `td review <id>`.
+
+Closing needs a review. Say who did it (default trusted mode; delegated/strict allow only the first):
+
+- independent session: `td approve <id> --reason "..."`
+- a sub-agent: `td approve <id> --reviewed-by "<who>"`
+- you: `td approve <id> --self-review --reason "..."`
+
+Prefer a reviewer with its own `TD_CONTEXT_ID`; never name one who did not review.
+
+Run `td usage` or `td <command> --help`.
+
+<!-- td-agent-instructions:end -->
+
 이 문서는 이 프로젝트에서 작업하는 모든 AI 코딩 에이전트(Claude Code, Codex 등)가 따르는 단일 지침입니다. `CLAUDE.md`는 이 문서를 가리키는 포인터일 뿐이므로, 변경은 항상 이 파일에서 수행합니다.
 
 ## 프로젝트 개요
@@ -53,6 +74,8 @@ v2의 새 디렉토리 구조는 [`memory/architecture.md`](memory/architecture.
 - [`memory/pixel-agents-assets-and-layout.md`](memory/pixel-agents-assets-and-layout.md) — pixel-agents 가구 manifest 해석·배치/이동 제약과 pixtuoid 규칙 기반 오피스 생성(`/demo/pixel-agents-office`).
 
 미래의 에이전트가 알아야 할 프로젝트 수준의 사실(아키텍처 결정, 마이그레이션 상태, 외부 제약 등)을 새로 알게 되면 `memory/<topic>.md`를 추가하고 여기에 링크합니다.
+
+- [`memory/plans/pixtuoid-feature-port.md`](memory/plans/pixtuoid-feature-port.md) — Pixtuoid 전체 기능 이식 계획, 웹 구현 제약, 호스트 구성과 단계별 수용 기준.
 
 ## 작업 규칙
 
