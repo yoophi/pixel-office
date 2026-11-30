@@ -4,6 +4,7 @@
 
 | 위치 | 패키지 | 책임 |
 |---|---|---|
+| `apps/asset-gallery` | `@pixel-office/asset-gallery` | 공용 에셋 파일 카테고리·검색·갤러리·상세 미리보기 |
 | `apps/web` | `@pixel-office/web` | 에이전트 이벤트 수신, 상태 목록, 오피스 화면 |
 | `packages/office-core` | `@pixel-office/core` | 순수 타입·점유 검사·A*·가구 카탈로그·레이아웃 생성 |
 | `packages/office-engine` | `@pixel-office/engine` | Phaser 캐릭터·말풍선·이동 controller·좌석·React 캔버스·이벤트 버스 |
@@ -27,6 +28,7 @@ flowchart TD
 
 - 설치: `pnpm install --frozen-lockfile`
 - 서비스: `pnpm dev` → `http://localhost:5199/`
+- 에셋 갤러리: `pnpm dev:assets` → `http://localhost:5210/`
 - 모든 데모: `pnpm dev:demos`
 - 개별 데모: `pnpm --filter @pixel-office/demo-agent-collision dev`
 - 전체 검사: `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`
@@ -90,3 +92,7 @@ window.postMessage({
 - `apps/web/tests`: 수신 이벤트 검증·ready 대기·구독 해제
 
 기존 문서의 `src`, `public` 경로는 당시 앱 기준이다. 현재 위치는 위 패키지 책임 표를 따른다.
+
+## 에셋 갤러리
+
+`apps/asset-gallery`는 공용 `public`의 파일을 Vite 가상 모듈로 나열한다. 이미지·폰트·맵/메타데이터·라이선스 문서를 모두 포함하며, 실물 파일 기준이므로 동일한 원본 사본과 방향별 이미지도 각각 표시한다. 원본 스프라이트 시트와 개별 가구 카탈로그 항목은 구분한다. 이미지 상세에서 정수 배율·파일 크기·경로·원본 열기를 제공하며, PNG 크기는 헤더에서 읽는다. 파일 추가·삭제·변경 시 개발 화면을 갱신하고 배포 목록은 빌드 시 확정한다. 에셋은 복제하지 않고 기존 공용 디렉터리를 그대로 사용한다.

@@ -3,6 +3,7 @@
 에이전트 상태를 픽셀 오피스로 보여주는 pnpm 모노레포입니다.
 
 - 서비스: `apps/web` — `pnpm dev` (5199)
+- 에셋 갤러리: `apps/asset-gallery` — `pnpm dev:assets` (5210), 카테고리·검색·출처 필터·확대 미리보기
 - 독립 데모 9개: `demo/*` — `pnpm dev:demos` (5200–5208)
 - 공유 로직·렌더링·에셋: `packages/office-core`, `packages/office-engine`, `packages/office-assets`
 
